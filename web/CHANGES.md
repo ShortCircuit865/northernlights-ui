@@ -8,6 +8,86 @@ Read this before moving to a newer version. Every entry is newest first and says
 4. **What may look different**
 5. **What to check**
 
+## 0.5.0
+
+- **What is new:** `Card` (`northernlights-ui/card`: `Card`, `CardSize`), `Segment` (`northernlights-ui/segment`:
+  `Segment`, `SegmentOption`), `Choice` (`northernlights-ui/choice`: `Choice`, `Filter`, `Choices`, `Option`,
+  `ChipTone`, `GroupName`), `Setting` (`northernlights-ui/setting`: `Setting`), `Switch` (`northernlights-ui/switch`:
+  `Switch`) and `RouteLines` (`northernlights-ui/route-lines`: `RouteLines`, `PlayingLines`, `madeUpLines`,
+  `MADE_UP_BOX`, `Line`). `Switch` is now a React button with `role="switch"` and `aria-checked` (no custom element,
+  no `lit`, no `rv-change` event). The provider's `words` gains required `all`, `on` and `off`. `Card` opens links
+  with the provider's `navigate` and draws its icon and arrow with `Mark` / `PartIcon`. `RouteLines` requires
+  `lines` and `viewBox`; `PlayingLines` takes `colors` (three CSS colors), and `madeUpLines(colors)` builds the
+  three made-up shapes for callers without their own lines. `northernlights-ui/eslint` adds the opt-in rule
+  `no-raw-control`, which refuses raw `<button>`, `<select>` and replaceable `<input>` elements in app JSX (exempting
+  the package's own `src/`, `<textarea>` used inside `Field`, and `<input>` of type `checkbox`, `file` or `hidden`,
+  for which no part exists yet). `Card.css`, `Choice.css`, `Segment.css`, `Setting.css`, `Switch.css` and `RouteLines.css`
+  load through `northernlights-ui/styles`. Shared tokens lose the `rv-` prefix: `--control-r-in`, `--check-w`,
+  `--check-h`, `--touch-reach`, `--switch-gap`, `--switch-pad`, `--switch-state-gap`, `--switch-track-w`,
+  `--switch-track-h`, `--switch-thumb`, `--switch-thumb-inset`, `--switch-thumb-travel`, `--switch-focus-gap`,
+  `--card-pad-s`, `--card-gap-s`, `--card-pad-m`, `--card-gap-m`, `--card-pad-l`, `--card-gap-l`,
+  `--card-pad-narrow`, `--card-mark` and `--card-stripe` move to `src/parts.css`; `--line-route`, `--route-draw`,
+  `--route-delay-1..3`, `--route-play`, `--route-play-gap`, `--route-o` and `--route-o-welcome` move to `theme/`.
+- **What it replaces:**
+  - `Card`: Revisit's `web/src/components/Card.tsx`, the `.card` block in `web/components/shared.css` and the
+    `.card::before` / `.card::after` transitions (and reduced-motion entries) in `web/components/motion.css` (keep
+    `web/src/components/cards.css`, which is Revisit's activity card `.acard`).
+  - `Segment`: Revisit's `web/src/components/Segment.tsx` and the `.seg` rules in `shared.css` (keep `.views`).
+  - `Choice`: Revisit's `web/src/components/Choice.tsx` and the `.chip` / `.chips` rules in `shared.css` (keep
+    `.pill`, `.metric.is-opens` and `.row-actions` from the split hover/touch/forced-colors selectors).
+  - `Setting`: Revisit's `web/src/components/Setting.tsx` and `.setting` in `features/settings/settings.css` (keep
+    `.setting.your-data-filter`).
+  - `Switch`: `Switch` in `web/components/react.tsx`, `web/components/rv-switch.ts`, `rv-switch` rules in
+    `shared.css` and switch tokens in `components/tokens.css`. Keep `lit` for `rv-meter`.
+  - `RouteLines`: Revisit's `web/src/components/RouteLines.tsx` and `web/src/components/route-lines.css` (keep
+    `.own-lines` in Revisit's `features/year/year.css`), plus the route tokens in `web/theme/app.ts`.
+  - `no-own-part`: now refuses an app's own top-level `Card`, `Choice`, `Choices`, `Filter`, `Segment`, `Setting`,
+    `Switch` and `RouteLines` (rename it or move over).
+- **How to move:** add `all: 'All'`, `on: 'On'` and `off: 'Off'` to the provider's `words`:
+  ```tsx
+  const words: Words = {
+    // ...the other words...
+    all: 'All',
+    on: 'On',
+    off: 'Off',
+  };
+  ```
+  - **Card:** import `{ Card, type CardSize }` from `northernlights-ui/card`. Links use the provider's `navigate`.
+  - **Segment:** import `{ Segment, type SegmentOption }` from `northernlights-ui/segment`.
+  - **Choice:** import `{ Choice, Filter, Choices, type Option, type ChipTone, type GroupName }` from
+    `northernlights-ui/choice`. `Filter` reads `words.all` unless overridden by `all`.
+  - **Setting:** import `{ Setting }` from `northernlights-ui/setting`.
+  - **Switch:** import `{ Switch }` from `northernlights-ui/switch`. Before and after:
+    ```tsx
+    // before: <rv-switch> listening for rv-change
+    import { Switch } from '../components/react.tsx';
+    <Switch label="Metric" checked={on} onChange={setOn} />
+
+    // after: React button with role="switch", aria-checked and aria-describedby for hint
+    import { Switch } from 'northernlights-ui/switch';
+    <Switch label="Metric" checked={on} onChange={setOn} />
+    ```
+    Update any selector naming `rv-switch`: the button `.sw` sits directly in the parent's layout and has
+    `width: 100%`, so inside a flex row or an `align-items: flex-start` column a short switch can be wider than
+    `<rv-switch>` was. Replace `--rv-switch-*` with `--switch-*`.
+  - **RouteLines:** import `{ RouteLines, PlayingLines, madeUpLines, MADE_UP_BOX, type Line }` from
+    `northernlights-ui/route-lines`. `RouteLines` fills a positioned parent; `PlayingLines` does not place itself,
+    so the app must position `.play-lines` and isolate its host. Pass `lines={madeUpLines([c1, c2, c3])}
+    viewBox={MADE_UP_BOX}` where no custom lines were given, and pass `colors={[c1, c2, c3]}` to `PlayingLines`.
+  - Remove the moved tokens from the app's theme file and `tokens.css` so theme generation does not report
+    `redefines`. Optionally enable `'northernlights-ui/no-raw-control': 'error'` in ESLint flat config (lets
+    `<textarea>` and `<input>` of type `checkbox`, `file` and `hidden` through).
+- **What may look different:** `<rv-switch>` wrapper is gone, so `.sw` (`width: 100%`) takes the parent's flex/grid
+  slot directly; check Settings rows and any CSS targeting `rv-switch`. `Switch`'s hint is now read aloud via
+  `aria-describedby`, and in forced colors the thumb stays distinct from the track (on, off and disabled). `Card` and `Chip`/`Segment` icons accept `PartIcon` (every
+  app `IconName` still works); `Card`'s arrow uses the package's `next` drawing. Ensure `northernlights-ui/styles`
+  is imported before the app's own sheets (package CSS is unlayered).
+- **What to check:** the gallery's Cards, Choices, Settings and Route lines sections; `Card` link, `target="title"`
+  (clicks on inner controls and text selections do not navigate) and selectable `aria-pressed`; `Segment` radio
+  group names, arrows and icon labels; `Filter` toggling back to `All`; `Switch` role, `aria-checked`, disabled
+  no-op and Settings layout without `<rv-switch>`; `RouteLines` and `PlayingLines` under reduced motion and forced
+  colors; `northernlights-ui/eslint`'s `no-raw-control` when enabled; unused-token checks reading package `src/`.
+
 ## 0.4.1
 
 - **What is new:** a license (AGPL-3.0-only), a list of the work of others in `THIRD_PARTY.md`, and releases on

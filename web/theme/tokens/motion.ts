@@ -30,6 +30,15 @@ export const motion: Record<string, string> = {
 	lift: '-4px', // the bar or point under the pointer rises one spacing step
 	roll: 'var(--motion-long)', // number roll: digits roll into place on the spatial spring
 	'float-rise': '-2px', // how far a resting card floats and a hovered card lifts
+	// route lines (RouteLines, PlayingLines): drawn once or looping behind content
+	'route-draw': '6s',
+	'route-delay-1': '500ms',
+	'route-delay-2': '1600ms',
+	'route-delay-3': '2600ms',
+	'route-play': '24s',
+	'route-play-gap': '4s',
+	'route-o': '0.3',
+	'route-o-welcome': '0.6',
 	// easings
 	'ease-standard': 'cubic-bezier(0.2, 0, 0, 1)',
 	'ease-away': 'cubic-bezier(0.5, 0, 1, 1)', // slow to leave, then gone

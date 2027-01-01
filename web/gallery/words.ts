@@ -33,6 +33,9 @@ export const providerWords: Words = {
 	saved: raw.saved,
 	oneLess: raw.oneLess,
 	oneMore: raw.oneMore,
+	all: raw.all,
+	on: raw.on,
+	off: raw.off,
 };
 
 export const providerHome = { label: words.provider.home.label, to: words.provider.home.to };

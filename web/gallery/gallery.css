@@ -19,3 +19,7 @@
 .gallery-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--size-m), 1fr)); gap: var(--gap-near); align-self: stretch; margin: 0; padding: 0; list-style: none; }
 .gallery-swatches li { display: flex; align-items: center; gap: var(--gap-near); }
 .gallery-swatch { width: var(--box-xs); height: var(--box-xs); flex: none; border-radius: var(--r-xs); background: var(--swatch); box-shadow: inset 0 0 0 var(--line-hair) var(--c-card-edge-strong); }
+.gallery-card { inline-size: min(100%, var(--size-l)); }
+.gallery-stack { display: flex; flex-direction: column; gap: var(--gap-near); }
+.gallery-media { display: grid; place-items: center; block-size: var(--box-2xl); background: var(--c-surface-container-high); color: var(--c-on-surface-variant); font: var(--type-caption); }
+.gallery-lines { display: grid; place-items: center; inline-size: var(--size-l); block-size: var(--box-2xl); border-radius: var(--r-md); overflow: hidden; background: var(--c-surface); border: var(--line-hair) solid var(--c-outline-variant); }

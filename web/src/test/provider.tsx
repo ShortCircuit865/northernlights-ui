@@ -21,6 +21,7 @@ export const WORDS: Words = {
 	typeToConfirm: (word) => `Type ${word} to confirm`,
 	optional: 'Optional', unfinished: 'Finish this or clear it.', show: 'Show', hide: 'Hide', saved: 'Saved',
 	oneLess: 'One less', oneMore: 'One more',
+	all: 'All', on: 'On', off: 'Off',
 };
 
 export const HOME = { label: 'Back to Activities', to: '/activities' };

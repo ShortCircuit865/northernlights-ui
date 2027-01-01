@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import { Linter } from 'eslint';
 import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
@@ -55,5 +56,54 @@ describe('northernlights-ui/no-own-part', () => {
 		['a nested function with a part name', 'function Outer() { function Button() {} return Button; }'],
 	])('allows %s', (_, code) => {
 		expect(messages(code)).toEqual([]);
+	});
+});
+
+const rawControlConfig = {
+	files: ['**/*.{ts,tsx}'],
+	plugins: { 'northernlights-ui': plugin },
+	rules: { 'northernlights-ui/no-raw-control': 'error' },
+	languageOptions: { parser: tseslint.parser, parserOptions: { ecmaFeatures: { jsx: true } } },
+};
+
+function rawMessages(code, filename = 'src/App.tsx') {
+	return linter.verify(code, rawControlConfig, { filename }).map((m) => m.message);
+}
+
+describe('northernlights-ui/no-raw-control', () => {
+	it.each([
+		['button', 'const x = <button type="button">Go</button>;', 'northernlights-ui/button'],
+		['text input', 'const x = <input type="text" />;', 'northernlights-ui/field'],
+		['untyped input', 'const x = <input />;', 'northernlights-ui/field'],
+		['dynamic-type input', 'const x = <input type={kind} />;', 'northernlights-ui/field'],
+		['select', 'const x = <select><option>a</option></select>;', 'northernlights-ui/combobox'],
+	])('refuses a raw <%s> and names the part to use', (_, code, part) => {
+		const found = rawMessages(code);
+		expect(found).toHaveLength(1);
+		expect(found[0]).toContain(part);
+	});
+
+	it.each([
+		['package parts', 'const x = <><Button /><TextField /><Combobox /></>;'],
+		['other HTML elements', 'const x = <div><span><form><label /></form></span></div>;'],
+		['app components named like elements', 'const x = <Form.button />;'],
+		['textarea', 'const x = <textarea />;'],
+		['checkbox input', 'const x = <input type="checkbox" />;'],
+		['file input', 'const x = <input type="file" />;'],
+		['hidden input', 'const x = <input type="hidden" />;'],
+		['expression-literal hidden input', 'const x = <input type={"hidden"} />;'],
+	])('allows %s', (_, code) => {
+		expect(rawMessages(code)).toEqual([]);
+	});
+
+	it('exempts the package’s own source files', () => {
+		const pkgFile = resolve(import.meta.dirname, '../src/button/Button.tsx');
+		const appFile = resolve(import.meta.dirname, '../gallery/App.tsx');
+		expect(rawMessages('const x = <button type="button">Ok</button>;', pkgFile)).toEqual([]);
+		expect(rawMessages('const x = <button type="button">Ok</button>;', appFile)).toHaveLength(1);
+	});
+
+	it('is off unless an app turns it on', () => {
+		expect(messages('const x = <button type="button">Ok</button>;')).toEqual([]);
 	});
 });
