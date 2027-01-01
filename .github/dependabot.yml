@@ -6,8 +6,10 @@ updates:
     schedule:
       interval: weekly
     groups:
+      # Small updates come as one; a new major version comes alone, since it may need work here.
       web:
         patterns: ["*"]
+        update-types: [minor, patch]
     cooldown:
       default-days: 7
   - package-ecosystem: github-actions
