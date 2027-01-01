@@ -1,0 +1,37 @@
+/* ambient: the loops that keep the parts alive at rest; only the Ring and amb so far.
+   Rules: only transform, scale, translate and opacity (the compositor does the work: no layout, no paint); every
+   element has its own period and phase from ambient.ts (--amb-u, --amb-v, seeded by its data, so nothing throbs in
+   step and it is stable across renders); loops run only while their container is on screen (.is-live, motion.ts) and
+   stop in a hidden tab; reduced motion turns all of it off (motion.css). Each effect sets its own range (--a-min, --a-max). */
+
+.amb {
+	--amb-lo: var(--a-min, var(--amb-min));
+	--amb-hi: var(--a-max, var(--amb-max));
+	animation-duration: calc(var(--amb-lo) + (var(--amb-hi) - var(--amb-lo)) * var(--amb-u, 0.5));
+	animation-delay: calc(var(--amb-hi) * var(--amb-v, 0) * -1);
+	animation-iteration-count: infinite;
+	animation-timing-function: var(--ease-standard);
+	animation-play-state: paused;
+}
+.ring { animation-play-state: paused; }
+:is(.is-live .amb, .is-live.amb, .is-live .ring, .is-live.ring) { animation-play-state: running; }
+.is-hidden-tab :is(.amb, .ring) { animation-play-state: paused; }
+
+/* ring: ticks round a point; it turns slowly and each tick jitters on its own clock, in small jumps */
+.ring {
+	position: relative; display: inline-block; flex: none; width: var(--ring-d); aspect-ratio: 1; color: var(--c-accent-strong); pointer-events: none;
+	animation-name: ring-turn; animation-duration: var(--ring-turn); animation-timing-function: linear; animation-iteration-count: infinite;
+}
+.ring > .tk { position: absolute; left: 50%; top: 0; width: var(--tick-w, var(--line-hair)); height: 50%; margin-left: calc(var(--tick-w, var(--line-hair)) / -2); transform: rotate(var(--a)); transform-origin: 50% 100%; }
+.ring > .tk > i {
+	--a-min: var(--jit-min);
+	--a-max: var(--jit-max);
+	display: block; height: var(--tick-l); border-radius: var(--r-full); background: currentColor; opacity: var(--tick-o); transform-origin: 50% 100%; animation-name: jit; animation-timing-function: steps(var(--jit-steps)); }
+@keyframes ring-turn { to { transform: rotate(1turn); } }
+@keyframes jit { 0%, 100% { transform: scaleY(0.5); } 30% { transform: scaleY(1); } 55% { transform: scaleY(0.7); } 80% { transform: scaleY(1.25); } }
+/* the busy rings are bigger, so their ticks are longer and wider; zero specificity, so a caller's size class wins */
+:where(.ring.is-wait) {
+	--ring-d: var(--loader-lg);
+	--tick-w: var(--line-focus);
+	--tick-l: var(--sp-2);
+}

@@ -1,0 +1,22 @@
+/* motion: the one-off moves the parts use so far; the rest of an app's motion comes later.
+   Reduced motion turns the parts' motion off; the loops (ambient.css) stop with the rest. */
+/* arrival: a snack rises into place once */
+@keyframes fade-up { from { opacity: 0; translate: 0 var(--sp-2); } }
+.fade-up { animation: fade-up var(--motion-slow) var(--settle) backwards; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+/* A menu enters from its starting style. */
+.menu {
+	opacity: 1; transform: none;
+	transition: opacity var(--motion-fast) var(--ease-standard), transform var(--motion-default) var(--spring-spatial), display var(--motion-fast) allow-discrete;
+}
+@starting-style { .menu { opacity: 0; transform: translateY(var(--sp-2)) scale(var(--enter-scale)); } }
+.disclosure > summary > .disclosure-arrow { transition: rotate var(--motion-fast) var(--ease-standard); }
+/* A field's note opens and shuts by its own height too, but has no starting style: a hint is simply there on arrival. */
+.field-line { transition: grid-template-rows var(--motion-slow) var(--settle), margin-top var(--motion-slow) var(--settle); }
+/* A line that shuts waits first: a fast reply finds it open, so a repeated error does not bounce the form. */
+.field-line[data-open="false"] { transition-delay: var(--motion-hold); }
+@media (prefers-reduced-motion: reduce) {
+	.amb, .ring, .skel, .fade-up { animation: none; }
+	.menu, .disclosure > summary > .disclosure-arrow { transition: none; }
+	.field-line, .field-line[data-open="false"] { transition: none; }
+	.listrow :where(progress)::-webkit-progress-value { transition: none; }
+}

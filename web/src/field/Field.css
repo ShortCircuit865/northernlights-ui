@@ -1,0 +1,78 @@
+/* Field.css: a Field's frame, its boxes, rows, sets and the secret box. */
+@import '../../theme/media.css';
+
+/* a disabled box in a Field wears the chip's look */
+.field :is(input, select, textarea):disabled {
+	cursor: not-allowed; background: transparent; box-shadow: none;
+	color: color-mix(in srgb, var(--c-on-surface) var(--state-disabled), transparent);
+	border-color: color-mix(in srgb, var(--c-on-surface) var(--disabled-edge), transparent);
+}
+
+/* ---- field and control: text, number and select inputs share one look ---- */
+.field { display: flex; flex-direction: column; }
+/* a label sits gap-tight above its box; other children keep gap-tight, except a note (gap-near) and the error line */
+.field > .t-label { margin-bottom: var(--gap-tight); }
+.field > :not(.t-label) + *:not(.t-label, .t-caption, .field-line) { margin-top: var(--gap-tight); }
+.field input, .control, .field :where(select) {
+	box-sizing: border-box;
+	height: var(--field-h); padding: 0 var(--sp-3); border-radius: var(--control-r); font: var(--type-body);
+	border: var(--line-hair) solid var(--c-outline); background: var(--c-field-bg);
+}
+.field input::placeholder, .control::placeholder { color: var(--c-on-surface-variant); opacity: 1; } /* "any" reads as a value to fill, not a disabled field */
+.field input:focus-visible, .control:focus-visible, .field :where(select):focus-visible { outline: var(--line-focus) solid var(--c-accent-strong); outline-offset: 0; border-color: var(--c-accent-strong); }
+
+/* a Field: "optional" after its label, and the line under the box; a hint and an error share one cell, so one takes the other's place.
+   Closed (neither hint nor error) the line takes no room, so the next field is gap-group from the box itself;
+   open, it sits gap-near under the box, and a longer error grows the line. */
+.field-opt { font: var(--type-caption); color: var(--c-on-surface-variant); }
+.field-line { display: grid; grid-template-rows: 1fr; font: var(--type-caption); color: var(--c-on-surface-variant); }
+.field > .field-line[data-open="true"] { margin-top: var(--gap-near); }
+.field-line[data-open="false"] { grid-template-rows: 0fr; }
+.field-line-body { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; overflow: hidden; }
+.field-line-body > * { grid-area: 1 / 1; }
+.field > .t-caption { margin-top: var(--gap-near); }
+.field-error { display: flex; align-items: flex-start; gap: var(--gap-tight); color: var(--c-alert); }
+/* the icon is one line tall, so top-aligned it centres on the error's first line */
+.field-error > .icon { inline-size: 1lh; block-size: 1lh; }
+.field.is-bad .field-hint { visibility: hidden; }
+.field :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--c-alert); }
+/* fields in a form or grid sit gap-group apart; a row keeps its own column gap */
+form:has(> .field ~ .field), form:has(> .actions.is-form), form:has(> .field-row) { gap: var(--gap-group); }
+:has(> .field + .field):not(.field-row) { row-gap: var(--gap-group); }
+/* a field and the button that acts on it: the button sits in the box's row, whatever the label and line are */
+.form-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; gap: 0 var(--gap-related); }
+.form-row > .field { grid-column: 1; grid-row: 1 / span 3; display: grid; grid-template-rows: subgrid; }
+.form-row-act { grid-column: 2; grid-row: 2; display: flex; align-items: center; gap: var(--sp-2); }
+.form-row-act > .btn { height: var(--field-h); }
+@media (--narrow) { .form-row { grid-template-columns: minmax(0, 1fr); } .form-row-act { grid-column: 1; grid-row: 4; margin-top: var(--gap-related); } .form-row-act > .btn { flex: 1; } }
+/* boxes side by side while each has room for its box, else under each other;
+   each field is a three-row subgrid of the row, so labels of one line end together and the boxes stand in line;
+   the row has no gap of its own (subgrid would inherit it between label and box): each field carries the space under it */
+.field-row {
+	--field-row-min: var(--size-m);
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--field-row-min)), 1fr));
+	column-gap: var(--sp-3);
+	row-gap: 0;
+	margin-bottom: calc(-1 * var(--gap-group));
+}
+/* a secret shares its place with Show: side by side only where each box gets --size-l or more */
+.field-row:has(.secret, .combobox) {
+	--field-row-min: var(--size-l);
+}
+.field-row > .field {
+	grid-row: span 3;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	grid-template-rows: subgrid;
+	min-width: 0;
+	padding-bottom: var(--gap-group);
+}
+/* a named set of fields: its legend as a label, its content open under it */
+.fieldset { display: flex; flex-direction: column; gap: var(--sp-3); margin: 0; padding: 0; border: 0; min-width: 0; }
+.fieldset > legend { float: left; width: 100%; padding: 0; margin-bottom: var(--sp-2); font: var(--type-label); color: var(--c-on-surface-variant); }
+.fieldset > .t-caption { margin: 0; }
+/* a secret box with Show beside it: the button takes its room from the box */
+.secret { display: flex; align-items: center; gap: var(--sp-2); }
+.secret > input { flex: 1; min-width: 0; }
+.secret > .btn { height: var(--field-h); }

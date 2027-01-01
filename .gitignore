@@ -1,0 +1,7 @@
+/dist/
+/web/dist/
+/web/node_modules/
+/web/test-results/
+/web/tsconfig.tsbuildinfo
+.env*
+# yours below

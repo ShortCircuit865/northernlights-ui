@@ -1,0 +1,112 @@
+{
+  "name": "northernlights-ui",
+  "version": "0.4.1",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "exports": {
+    "./button": "./src/button/Button.tsx",
+    "./loader": "./src/loader/Loader.tsx",
+    "./icon": "./src/icon/index.ts",
+    "./link": "./src/link/Link.tsx",
+    "./provider": "./src/provider/SharedProvider.tsx",
+    "./snacks": "./src/snacks/index.ts",
+    "./api": "./src/api/index.ts",
+    "./actions": "./src/actions/Actions.tsx",
+    "./form-actions": "./src/form-actions/FormActions.tsx",
+    "./field": "./src/field/index.ts",
+    "./stepper": "./src/stepper/Stepper.tsx",
+    "./number-field": "./src/number-field/NumberField.tsx",
+    "./copy": "./src/copy/index.ts",
+    "./callout": "./src/callout/Callout.tsx",
+    "./disclosure": "./src/callout/Disclosure.tsx",
+    "./nudge": "./src/nudge/Nudge.tsx",
+    "./dialog": "./src/dialog/index.ts",
+    "./confirm": "./src/dialog/Confirm.tsx",
+    "./sheet": "./src/dialog/Sheet.tsx",
+    "./state-panel": "./src/state-panel/StatePanel.tsx",
+    "./popover": "./src/popover/Popover.tsx",
+    "./menu": "./src/menu/Menu.tsx",
+    "./combobox": "./src/combobox/Combobox.tsx",
+    "./tag": "./src/tag/Tag.tsx",
+    "./list-row": "./src/list-row/ListRow.tsx",
+    "./answer": "./src/answer/index.ts",
+    "./missing": "./src/missing/Missing.tsx",
+    "./motion": "./src/motion/motion.ts",
+    "./styles": "./src/styles.ts",
+    "./eslint": "./lint/eslint.js",
+    "./stylelint": "./lint/stylelint.js",
+    "./base.css": "./src/base.css",
+    "./theme": "./theme/index.ts",
+    "./theme/accent": "./theme/accent.ts",
+    "./theme/oklch": "./theme/oklch.ts",
+    "./theme/themed": "./theme/themed.ts",
+    "./tokens": "./theme/tokens.ts",
+    "./tokens.css": "./theme/tokens.css",
+    "./media.css": "./theme/media.css",
+    "./theme/layout": "./theme/tokens/layout.ts"
+  },
+  "files": [
+    "src",
+    "theme",
+    "bin",
+    "lint",
+    "!**/*.test.*",
+    "!src/test/",
+    "LICENSE",
+    "README.md",
+    "CHANGES.md"
+  ],
+  "peerDependencies": {
+    "react": "^19.3.1",
+    "vite": "^8.3.5",
+    "stylelint": "^17.0.0",
+    "postcss-selector-parser": "^7.0.0"
+  },
+  "peerDependenciesMeta": {
+    "stylelint": { "optional": true },
+    "postcss-selector-parser": { "optional": true }
+  },
+  "scripts": {
+    "typecheck": "tsc -b && tsc -p gallery/tsconfig.json",
+    "lint": "eslint . --quiet && stylelint \"src/**/*.css\" \"gallery/**/*.css\"",
+    "test": "vitest run",
+    "gallery": "vite",
+    "gallery:build": "vite build --logLevel warn",
+    "theme": "node bin/theme.mjs --out theme",
+    "gallery:icons": "node bin/icons.mjs --names gallery/icons.json --out gallery/icons.ts",
+    "own-icons": "node bin/icons.mjs --names src/icon/own.json --out src/icon/own.ts --own"
+  },
+  "devDependencies": {
+    "@testing-library/react": "16.3.3",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.17.0",
+    "eslint-plugin-i18next": "6.1.5",
+    "eslint-plugin-react-refresh": "0.5.7",
+    "jsdom": "30.1.3",
+    "lightningcss": "1.33.0",
+    "postcss-selector-parser": "7.2.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "stylelint": "17.16.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0",
+    "vite": "8.4.6",
+    "vitest": "5.0.5",
+    "postcss": "8.5.35"
+  },
+  "bin": {
+    "northernlights-theme": "./bin/theme.mjs",
+    "northernlights-icons": "./bin/icons.mjs"
+  },
+  "dependencies": {
+    "@material/material-color-utilities": "0.4.0",
+    "@material-symbols/svg-500": "0.48.1"
+  }
+}

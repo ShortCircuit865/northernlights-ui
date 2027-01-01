@@ -1,0 +1,15 @@
+/* Menu.css: Menu's items and its button's truncation. The box and its place are in Popover.css. */
+.menu-item {
+	box-sizing: border-box;
+	display: flex; align-items: flex-start; gap: var(--sp-3); width: 100%; padding: var(--sp-2) var(--sp-3);
+	border: 0; border-radius: var(--r-sm); background: none; color: var(--c-on-surface); font: var(--type-label); text-align: start; text-decoration: none; cursor: pointer;
+}
+.menu-item:hover { background-image: var(--layer-hover); }
+.menu-item:focus-visible { outline: var(--line-focus) solid var(--c-accent-strong); }
+.menu-item.is-danger { color: var(--c-alert); }
+.btn.is-truncate { min-width: 0; max-width: 100%; }
+.btn.is-truncate .menu-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn.is-truncate > .icon { flex: none; }
+.menu-item-text { display: flex; flex-direction: column; gap: var(--sp-1); }
+.menu-item-text .t-caption { color: var(--c-on-surface-variant); }
+@media (pointer: coarse) { .menu-item { min-height: var(--touch); align-items: center; } }

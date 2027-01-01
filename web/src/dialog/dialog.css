@@ -1,0 +1,33 @@
+/* dialog.css: the shell of every dialog and sheet: a native <dialog>; the browser gives the backdrop, Escape and the focus trap. */
+@import '../../theme/media.css';
+
+/* the shared shell: no frame, on-surface words, a column with --sp-4 between, one heading and one backdrop */
+dialog.dialog { border: 0; box-sizing: border-box; color: var(--c-on-surface); font: var(--type-body); }
+dialog.dialog[open] { display: flex; flex-direction: column; gap: var(--sp-4); }
+dialog.dialog::backdrop { background: var(--backdrop); }
+.dialog h2 { margin: 0; font: var(--type-title-l); }
+
+/* Confirm: tier 2 names count and consequence, tier 3 asks to type DELETE */
+dialog.dlg { width: min(calc(100% - var(--sp-8)), var(--dialog-w)); padding: var(--sp-6); border-radius: var(--r-xl); background: var(--c-raised); box-shadow: var(--raised); }
+.dlg p { margin: 0; color: var(--c-on-surface-variant); }
+.dlg .tile-danger { width: var(--sp-12); height: var(--sp-12); border-radius: var(--r-md); display: grid; place-items: center; background: var(--c-alert-tint); color: var(--c-alert); box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert-edge); }
+
+/* Sheet: a side sheet on wide screens, a bottom sheet on phones */
+dialog.dialog.sheet { padding: var(--sp-6); background: var(--c-surface); box-shadow: var(--elev-2); overflow: auto; }
+dialog.dialog.is-side { margin: 0 0 0 auto; height: 100dvh; max-height: none; width: min(100%, var(--sheet-w)); }
+dialog.dialog.is-center { margin: auto; height: auto; max-height: 92dvh; width: min(calc(100% - var(--sp-12)), var(--picker-w)); border-radius: var(--r-xl); padding: var(--sp-8); }
+/* is-fit: only as tall as its content (a dialog with height: auto stretches between its top and bottom insets) */
+dialog.dialog.is-fit { height: fit-content; }
+/* a centred sheet as wide as a side sheet with its padding; the whole screen on a phone (a form with a map) */
+dialog.dialog.is-center.is-roomy { width: min(calc(100% - var(--sp-12)), var(--sheet-w)); padding: var(--sp-6); }
+/* is-corner: a small sheet at the bottom right, beside the map control that opened it */
+dialog.dialog.is-corner { margin: auto var(--sp-6) calc(var(--sp-6) + var(--floor)) auto; height: fit-content; max-height: 92dvh; width: min(calc(100% - var(--sp-12)), var(--dialog-w)); border-radius: var(--r-xl); }
+/* on phones every place is a bottom sheet; the corner keeps its fit-content height */
+@media (--narrow) {
+	dialog.dialog:is(.is-side, .is-center, .is-corner) { margin: auto 0 0; width: 100%; max-width: 100%; max-height: 92dvh; border-radius: var(--r-xl) var(--r-xl) 0 0; padding: var(--sp-4); }
+	dialog.dialog.is-side { height: auto; }
+	dialog.dialog.is-center.is-roomy { width: 100%; height: 100dvh; max-height: 100dvh; border-radius: 0; padding: var(--sp-6) var(--sp-4); }
+}
+.sheet-head { display: flex; align-items: center; gap: var(--sp-3); }
+.sheet-head h2 { flex: 1; }
+@media (--narrow) { .sheet-head h2 { font: var(--type-title-m); } }

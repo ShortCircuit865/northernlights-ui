@@ -1,0 +1,25 @@
+/* Popover (Popover.tsx): the popover box, the shared .menu surface and where the box sits; Menu's items are in
+   Menu.css. .menu gives the surface and motion.css the entry motion. Where the browser has anchor positioning,
+   the popover's own box is reset so the anchor places it (the button that opens a popover is its implicit
+   anchor); elsewhere the popover keeps the browser's own placement, centred on the screen. */
+
+/* ---- menu: the surface a popover list sits on (menus, suggestion lists); its entry motion is in motion.css ---- */
+.menu {
+	box-sizing: border-box;
+	position: absolute; z-index: var(--z-overlay); min-width: var(--size-m); padding: var(--sp-2); border: 0; /* a popover's default frame */
+	background: var(--c-raised); border-radius: var(--r-md); box-shadow: var(--raised);
+	display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; list-style: none; /* a <ul> menu too */
+}
+.menu.is-scroll { overflow: auto; } /* a long list (suggestions) under a height its page sets */
+.menu.is-flush { gap: 0; padding: var(--sp-2) 0; } /* rows that run edge to edge */
+
+/* The popover places the box; these rules follow .menu, so their equal weight wins. */
+.popover { position: fixed; border: 0; /* the popover's default frame */ }
+@supports (position-area: block-end) {
+	.popover { inset: auto; margin: var(--sp-1) 0; }
+	.popover.is-below { position-area: block-end span-inline-start; position-try-fallbacks: flip-block, flip-inline; } /* under it, right edges in line */
+	.popover.is-under { position-area: block-end; position-try-fallbacks: flip-block; } /* centred under it */
+	.popover.is-above { position-area: block-start span-inline-start; position-try-fallbacks: flip-block, flip-inline; } /* over it, right edges in line */
+	.popover.is-beside { position-area: inline-end span-block-start; position-try-fallbacks: flip-inline, flip-block; } /* to its right, bottom edges in line */
+}
+.popover:not(:popover-open) { display: none; }

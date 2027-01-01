@@ -1,0 +1,3 @@
+/* form actions: the buttons under a form share its width, and on touch are as tall as its boxes */
+.actions.is-form > .btn { flex: 1; }
+@media (pointer: coarse) { .actions.is-form > .btn { height: var(--field-h); } }

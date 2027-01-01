@@ -1,0 +1,13 @@
+{
+	"add": "add",
+	"calendar": "calendar_month",
+	"check": "check",
+	"chevronRight": "chevron_right",
+	"close": "close",
+	"expand": "keyboard_arrow_down",
+	"logout": "logout",
+	"map": "map",
+	"person": "person",
+	"place": "location_on",
+	"warning": "warning"
+}

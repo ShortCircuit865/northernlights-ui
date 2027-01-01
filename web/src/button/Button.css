@@ -1,0 +1,47 @@
+/* button: filled = the accent, one per view; tonal = its tint; plain .btn and icon = a quiet fill; danger = an outline
+   in the alert colour. A fill means press, an outline means choose or type. State layers tint the label colour over
+   the fill. */
+.btn {
+	display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center; gap: var(--sp-1);
+	height: var(--control); padding: 0 var(--sp-3); border: 0; border-radius: var(--control-r);
+	background: var(--c-surface-container-highest); color: var(--c-on-surface);
+	font: var(--type-label); cursor: pointer; text-decoration: none; white-space: nowrap;
+	transition: transform var(--motion-fast) var(--spring-spatial), opacity var(--motion-fast) var(--ease-standard), background-color var(--motion-fast) var(--ease-standard);
+}
+.btn:not(:disabled, .is-off):is(:active, [data-state="press"]) { transform: scale(0.97); }
+.btn-filled { background: var(--c-primary); color: var(--c-on-primary); box-shadow: var(--accent-edge); }
+.btn-tonal { background: var(--c-secondary-container); color: var(--c-on-secondary-container); box-shadow: inset 0 0 0 var(--line-hair) var(--c-secondary-edge); }
+.btn-icon { width: var(--control); padding: 0; }
+.btn-icon.btn-quiet { background-color: transparent; }
+.btn-danger { background: var(--c-card); color: var(--c-alert); box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert); }
+.btn-danger-filled { background: var(--c-badge); color: var(--c-on-badge); box-shadow: none; }
+.btn-sm { height: var(--control-s); padding: 0 var(--sp-2); }
+.btn-icon.btn-sm { width: var(--control-s); padding: 0; }
+/* the smallest icon button (a readout's ×): its fingertip-sized hit area reaches past its edge */
+.btn-icon.btn-xs { position: relative; width: var(--sp-6); height: var(--sp-6); padding: 0; }
+.btn-icon.btn-xs::after { content: ''; position: absolute; inset: calc((var(--touch) - 100%) / -2); }
+.btn-block { width: 100%; }
+/* Disabled looks disabled, not "not chosen": no fill, faded text, a faint edge, the pointer says no. */
+.btn:is(:disabled, .is-off) { cursor: not-allowed; box-shadow: inset 0 0 0 var(--line-hair) color-mix(in srgb, var(--c-on-surface) var(--disabled-edge), transparent); background: transparent; color: color-mix(in srgb, var(--c-on-surface) var(--state-disabled), transparent); }
+.btn-quiet:is(:disabled, .is-off) { box-shadow: none; }
+.btn:where(:hover:not(:disabled, .is-off), :focus-visible, [data-state="hover"], [data-state="focus"]) { background-image: var(--layer-hover); }
+.btn:is(:active, [data-state="press"]):not(:disabled, .is-off) { background-image: var(--layer-press); }
+.btn[data-state="focus"] { outline: var(--line-focus) solid var(--c-accent-strong); outline-offset: var(--line-focus); }
+.btn .count { opacity: 0.8; }
+/* A button that opened something (a menu, a popover) shows it (tonal). */
+.btn:is([aria-haspopup], .btn-tonal)[aria-expanded="true"] { background: var(--c-secondary-container); color: var(--c-on-secondary-container); box-shadow: inset 0 0 0 var(--line-hair) var(--c-secondary-edge); }
+/* A button floating over a map or the page: a small shadow; an icon button also gets a surface of its own. */
+.btn.is-float { box-shadow: var(--elev-1); }
+.btn-filled.is-float { box-shadow: var(--accent-edge), var(--elev-1); } /* a pale accent keeps its edge */
+.btn-icon.is-float { background-color: var(--c-raised); }
+/* A button whose words may wrap (a long label in a narrow column). */
+.btn.is-wrap { max-width: 100%; height: auto; min-height: var(--control); padding-block: var(--sp-2); white-space: normal; text-align: center; }
+/* touch: on a coarse pointer a clear layer over the button makes the target --touch in both directions */
+@media (pointer: coarse) {
+	:where(.btn) { position: relative; }
+	.btn::after { content: ''; position: absolute; inset: calc((var(--touch) - 100%) / -2); }
+}
+@media (forced-colors: active) {
+	.btn { border: var(--line-hair) solid currentColor; } /* a fill is all a plain button has, and the system palette removes it */
+	.btn-filled, .btn-tonal, .btn[aria-haspopup][aria-expanded="true"] { border: var(--line-focus) solid currentColor; }
+}

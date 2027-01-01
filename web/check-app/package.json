@@ -1,0 +1,21 @@
+{
+  "name": "northernlights-ui-check-app",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "dependencies": {
+    "@material-symbols/svg-500": "0.48.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "eslint": "10.17.0",
+    "lightningcss": "1.33.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

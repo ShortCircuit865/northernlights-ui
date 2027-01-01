@@ -1,0 +1,5 @@
+/* NumberField.css: a number box with a minus and a plus, its unit and "Saved". */
+.numberfield { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+@media (pointer: coarse) { .numberfield { gap: var(--touch-gap); } } /* the two icon buttons' targets meet, not overlap */
+.numberfield .numberfield-box { width: var(--sp-16); text-align: center; font: var(--type-title-m); font-variant-numeric: tabular-nums; }
+.numberfield-saved { display: inline-flex; align-items: center; gap: var(--sp-1); color: var(--c-success); }

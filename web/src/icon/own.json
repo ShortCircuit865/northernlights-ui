@@ -1,0 +1,18 @@
+{
+	"back": "chevron_left",
+	"backTo": "arrow_back",
+	"check": "check",
+	"close": "close",
+	"copy": "content_copy",
+	"error": "error",
+	"expand": "keyboard_arrow_down",
+	"info": "info",
+	"less": "remove",
+	"lock": "lock_person",
+	"menu": "more_vert",
+	"missing": "search_off",
+	"more": "add",
+	"next": "chevron_right",
+	"retry": "refresh",
+	"warning": "warning"
+}

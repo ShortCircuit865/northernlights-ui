@@ -1,0 +1,2 @@
+/* check-app: the small form is a flex column so its fields keep the package's gap. */
+.check-form { display: flex; flex-direction: column; gap: var(--gap-group); }

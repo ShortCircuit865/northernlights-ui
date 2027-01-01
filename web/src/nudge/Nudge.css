@@ -1,0 +1,22 @@
+/* Nudge: the tinted box that asks one thing. */
+@import '../../theme/media.css';
+
+.nudge {
+	box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3);
+	padding: var(--sp-3) var(--sp-4); border-radius: var(--r-md); flex: none; /* a flex column never shrinks it */
+}
+.nudge-alert { background: var(--c-alert-tint); color: var(--c-on-alert-tint); box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert-edge); }
+.nudge-alert > .nudge-lead { color: var(--c-alert); }
+.nudge-calm { background: var(--c-secondary-container); color: var(--c-on-secondary-container); box-shadow: inset 0 0 0 var(--line-hair) var(--c-secondary-edge); }
+.nudge-lead { flex: none; }
+.nudge-body { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3); flex: 1 1 0; min-width: 0; }
+.nudge-text { display: flex; flex-direction: column; flex: 1 1 var(--size-m); min-width: 0; }
+.nudge-title { margin: 0; font: var(--type-label); color: inherit; }
+.nudge-note { font: var(--type-caption); color: inherit; }
+.nudge-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--sp-2); }
+
+@media (--narrow) {
+	.nudge { align-items: flex-start; } /* the icon stands beside the text, not between it and the buttons */
+	.nudge-actions { flex-basis: 100%; } /* buttons stay below the text, starting under it */
+	.nudge-actions > .btn { min-height: var(--touch); }
+}

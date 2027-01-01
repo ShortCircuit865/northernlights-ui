@@ -1,0 +1,27 @@
+/* base.css: element defaults and the text styles, for an app that has none of its own. Only tokens. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+html { min-width: var(--page-min); }
+body { background: var(--c-surface); color: var(--c-on-surface); font: var(--type-body); -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+button, input, select { font: inherit; color: inherit; }
+a { color: inherit; }
+:focus-visible { outline: var(--line-focus) solid var(--c-accent-strong); outline-offset: var(--line-focus); }
+.visually-hidden { position: absolute; width: var(--line-hair); height: var(--line-hair); overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- type ---- */
+.t-display { font: var(--type-display); letter-spacing: var(--tracking-display); }
+.t-headline { font: var(--type-headline); letter-spacing: var(--tracking-headline); }
+.t-title-l { font: var(--type-title-l); }
+.t-title-m { font: var(--type-title-m); }
+.t-body { font: var(--type-body); }
+.t-label { font: var(--type-label); }
+.t-caption { font: var(--type-caption); color: var(--c-on-surface-variant); }
+.t-detail { font: var(--type-detail); color: var(--c-on-surface-variant); }
+/* every `font` above resets the body's equal-width digits */
+.t-display, .t-headline, .t-title-l, .t-title-m, .t-body, .t-label, .t-caption, .t-detail { font-variant-numeric: tabular-nums; }
+.muted { color: var(--c-on-surface-variant); }
+
+/* The one reduced-motion path: nothing moves. */
+@media (prefers-reduced-motion: reduce) {
+	*, *::before, *::after { transition: none !important; animation: none !important; }
+}

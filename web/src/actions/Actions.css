@@ -1,0 +1,12 @@
+/* actions: the buttons under a dialog, a sheet or a form */
+@import '../../theme/media.css';
+
+.actions { display: flex; justify-content: flex-end; gap: var(--sp-2); flex-wrap: wrap; }
+.actions.is-center { justify-content: center; }
+/* on phones: stacked full width with the main action on top, or two equal halves */
+@media (--narrow) {
+	.actions.is-stacked { flex-direction: column-reverse; align-items: stretch; }
+	.actions.is-halves { display: grid; grid-template-columns: 1fr 1fr; }
+}
+/* on touch, a row of buttons sits --touch-gap apart so their press areas never overlap */
+@media (pointer: coarse) { .actions { row-gap: var(--touch-gap); } }

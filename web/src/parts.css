@@ -1,0 +1,38 @@
+/* parts.css: the shared parts' own tokens. Each points at a theme token or is a share; part stylesheets use these
+   names and the theme's, nothing else. */
+:root {
+	/* a button: two heights and one corner */
+	--control: var(--box-s);
+	--control-s: var(--box-xs);
+	--control-r: var(--r-xs);
+	--state-hover: 8%; /* tint of the label colour over a control under the pointer */
+	--state-press: 12%;
+	--layer-hover: linear-gradient(color-mix(in srgb, currentColor var(--state-hover), transparent), color-mix(in srgb, currentColor var(--state-hover), transparent));
+	--layer-press: linear-gradient(color-mix(in srgb, currentColor var(--state-press), transparent), color-mix(in srgb, currentColor var(--state-press), transparent));
+	--state-disabled: 38%; /* how much of a disabled control's ink shows */
+	--disabled-edge: 14%; /* ... and of its edge, in the same ink; it has no fill */
+	--undone: 0.55; /* an undone change: how much of the struck-through row's ink shows */
+	--touch: var(--sp-12); /* least target on a coarse pointer */
+	/* floating surfaces and messages */
+	--raised: inset 0 0 0 var(--line-hair) var(--c-raised-edge), var(--elev-2); /* an edge and a shadow over the page */
+	--alert-bar: var(--line-heavy); /* the bar down an alert's side in dark */
+	--floor: 0%; /* zero length (0px): bottom chrome an app sets; fixed snacks and the corner sheet sit above it */
+	--snack-w: var(--size-xl); /* widest a snack gets */
+	--dialog-w: var(--panel-w); /* widest a confirm gets */
+	--backdrop: color-mix(in srgb, var(--c-scrim) 42%, transparent); /* behind a dialog or sheet */
+	--info: var(--hue-blue); /* blue: something to know before going on */
+	--info-wash: 14%; /* how much of it tints an info callout's ground */
+	--tone-edge: 55%; /* a thin edge tinted with its tone: this much tone in a hairline, the rest card */
+	--state-w: var(--panel-w); /* widest a state panel gets */
+	--state-tile: var(--box-l); /* its icon tile */
+	--touch-gap: var(--sp-3); /* rows of controls this far apart have targets that meet, not overlap */
+	--field-h: var(--box-s); /* a text, number, date or select box */
+}
+/* worked out from the accent, so worked out again wherever a box wears another theme's (.theme-scope) */
+:root, .theme-scope {
+	--accent-edge: inset 0 0 0 var(--c-primary-edge-w) var(--c-primary-edge); /* only an accent close to the card's colour has a width here */
+}
+/* a finger: small controls are drawn as tall as the others */
+@media (pointer: coarse) {
+	:root { --control-s: var(--box-s); --field-h: var(--touch); }
+}

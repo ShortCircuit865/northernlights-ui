@@ -1,0 +1,21 @@
+/* callout: an inline message (error with Retry, or a note) inside a card */
+.callout {
+	display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4);
+	border-radius: var(--r-sm); background: var(--c-surface-container-high); color: var(--c-on-surface);
+}
+/* light: a pale tint of the alert; dark, which has no washes: the card with a bar in the alert colour */
+.callout-alert { background: var(--c-alert-tint); color: var(--c-on-alert-tint); box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert-edge), inset var(--alert-bar) 0 0 light-dark(transparent, var(--c-alert)); }
+.callout-info { align-items: flex-start; background: color-mix(in srgb, var(--info) var(--info-wash), var(--c-card)); box-shadow: inset 0 0 0 var(--line-hair) color-mix(in srgb, var(--info) var(--tone-edge), var(--c-card)), inset var(--alert-bar) 0 0 light-dark(transparent, var(--info)); }
+.callout-title { display: block; }
+.callout-info > .icon { color: var(--info); }
+.callout-alert > .icon { color: var(--c-alert); }
+.callout-alert .details { color: inherit; }
+.callout .grow { flex: 1; min-width: 0; }
+/* a small note: no box, icon beside caption text in one line, ink on the card */
+.callout-s { gap: var(--sp-1); padding: 0; border-radius: 0; background: none; color: var(--c-on-surface); box-shadow: none; font: var(--type-caption); }
+/* on a raised surface dark's quiet fill is that surface's own colour: an edge keeps the box */
+:is(.menu, .dlg) .callout:not(.callout-alert) { box-shadow: inset 0 0 0 var(--line-hair) var(--c-raised-edge); }
+.details { margin-top: var(--sp-1); font: var(--type-caption); color: var(--c-on-surface-variant); }
+.details > summary { display: inline-flex; font: inherit; }
+.details .disclosure-name { flex: none; }
+.details .details-body { display: block; overflow-wrap: anywhere; }

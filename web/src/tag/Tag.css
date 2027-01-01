@@ -1,0 +1,3 @@
+/* tag: a small non-interactive label; --tint comes from an is-* state. Chips stay for choosing. */
+.tag { display: inline-flex; align-items: center; padding: 0 var(--sp-2); border-radius: var(--r-full); font: var(--type-caption); white-space: nowrap; background: var(--tint, var(--c-surface-container-high)); box-shadow: inset 0 0 0 var(--line-hair) var(--edge, transparent); color: var(--c-on-surface); }
+.tag.is-warning { --tint: var(--c-alert-tint); --edge: var(--c-alert-edge); }

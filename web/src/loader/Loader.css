@@ -1,0 +1,13 @@
+/* loader: an arc that turns and breathes */
+.loader {
+	--loader-size: var(--sp-12);
+	width: var(--loader-size); height: var(--loader-size); display: inline-grid; place-items: center; color: var(--c-accent-strong); flex: none;
+}
+.loader svg { width: 100%; height: 100%; animation: ld-rotate var(--motion-long) linear infinite; }
+.loader circle { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 8 200; animation: ld-arc var(--motion-long) var(--ease-standard) infinite; }
+.loader.loader-sm { --loader-size: var(--sp-6); }
+.loader-box { display: grid; place-items: center; padding: var(--sp-6); }
+@keyframes ld-rotate { to { transform: rotate(360deg); } }
+@keyframes ld-arc { 0% { stroke-dasharray: 8 200; stroke-dashoffset: 0; } 50% { stroke-dasharray: 88 200; stroke-dashoffset: -34; } 100% { stroke-dasharray: 88 200; stroke-dashoffset: -122; } }
+/* Motion off: the arc holds still. */
+@media (prefers-reduced-motion: reduce) { .loader svg, .loader circle { animation: none; } }

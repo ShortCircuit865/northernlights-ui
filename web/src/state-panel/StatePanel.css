@@ -1,0 +1,30 @@
+/* state panel: its colour says what kind of moment it is ----
+   neutral = empty / not found / no access; accent = in progress; green = done; the alert colour = can't reach, or an error (the icon and words say which). */
+.state { box-sizing: border-box; width: min(100%, var(--state-w)); margin-inline: auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--sp-3); padding: var(--gap-section) var(--sp-4); }
+.state.is-full { min-height: 50vh; justify-content: center; }
+.state-tile {
+	--tone: var(--c-on-surface-variant);
+	--tint: var(--c-surface-container-high);
+	--edge: transparent;
+	position: relative; width: var(--state-tile); height: var(--state-tile); border-radius: var(--r-md); display: grid; place-items: center; background: var(--tint); color: var(--tone); box-shadow: inset 0 0 0 var(--line-hair) var(--edge); }
+.is-progress { --tone: var(--c-accent-strong); --tint: transparent; }
+.is-success { --tone: var(--c-success); --tint: color-mix(in srgb, var(--c-success) 18%, var(--c-surface)); }
+.is-warning, .is-error { --tone: var(--c-alert); --tint: var(--c-alert-tint); --edge: var(--c-alert-edge); }
+.state-title { margin: 0; font: var(--type-title-l); }
+.state-reason { margin: 0; color: var(--c-on-surface-variant); font: var(--type-body); text-wrap: pretty; }
+.state > .actions { margin-top: var(--sp-2); }
+.state-meta { color: var(--c-on-surface-variant); font: var(--type-caption); }
+.state.is-compact { padding: var(--sp-6) var(--sp-4); gap: var(--sp-2); }
+/* content-shaped skeletons: a soft pulse while the first answer is on its way */
+.skel { display: block; background: var(--c-surface-container-high); border-radius: var(--r-xs); animation: skel-pulse var(--motion-long) var(--ease-standard) infinite alternate; }
+@keyframes skel-pulse { to { opacity: 0.5; } }
+.skel-head { height: var(--sp-4); width: var(--size-s); margin: var(--sp-4) 0 var(--sp-2); }
+.skel-row { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-4); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); background: var(--c-card); }
+.skel-row + .skel-row { margin-top: var(--sp-2); }
+.skel-thumb { width: var(--thumb-w); height: var(--thumb-h); border-radius: var(--r-sm); flex: none; }
+.skel-lines { flex: 1; display: grid; gap: var(--sp-2); }
+.skel-lines .skel { height: var(--sp-3); }
+.skel-lines .skel:first-child { width: 40%; }
+.skel-lines .skel:last-child { width: 25%; opacity: 0.7; }
+.skel-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--tile-min-w)), 1fr)); gap: var(--sp-3); }
+.skel-tile { height: var(--tile-min-h); border-radius: var(--r-lg); }

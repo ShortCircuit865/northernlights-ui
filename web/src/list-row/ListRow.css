@@ -1,0 +1,83 @@
+/* ListRow.css: ListRow, one target per row; its tag and button sit above the stretched open button. */
+@import '../../theme/media.css';
+
+/* A list of rows: the rows stack, their hairlines divide them. */
+.listrows { display: flex; flex-direction: column; list-style: none; margin: 0; padding: 0; }
+.listrow { box-sizing: border-box; position: relative; display: flex; align-items: center; gap: var(--sp-3); min-height: var(--touch); padding: var(--sp-3) 0; }
+.listrow + .listrow { border-top: var(--line-hair) solid var(--c-outline-variant); }
+.listrow-open { flex: 1 1 var(--size-s); min-width: 0; display: flex; flex-direction: column; gap: var(--sp-1); padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+.listrow-open::after { content: ''; position: absolute; inset: 0; }
+.listrow-open.is-static { cursor: default; }
+.listrow-open.is-static::after { content: none; }
+.listrow-open:focus-visible { outline: none; }
+.listrow-open:focus-visible::after { outline: var(--line-focus) solid var(--c-accent-strong); outline-offset: calc(var(--line-focus) * -1); border-radius: var(--r-sm); } /* an outline, not a shadow: forced colours keep it */
+.listrow-open .t-caption { color: var(--c-on-surface-variant); }
+.listrow > .tag, .listrow > .btn, .listrow > .listrow-arrow { position: relative; }
+.listrow-arrow { color: var(--c-on-surface-variant); flex: none; }
+.listrow-note { display: none; }
+.listrow.is-sub { padding-inline-start: var(--sp-6); }
+/* A row with a full-width below (a form, a Details) wraps under the text. */
+.listrow:has(.listrow-below) { flex-wrap: wrap; }
+.listrow:has(.listrow-below) .listrow-open { flex-basis: var(--size-s); }
+.listrow-below { flex-basis: 100%; min-width: 0; }
+/* A row's bar: the native <progress>, scoped so no app's other bars change. */
+.listrow :where(progress) {
+	appearance: none; display: block; width: 100%; height: var(--sp-1); border: 0; border-radius: var(--r-full);
+	overflow: hidden; background: var(--c-surface-container-highest); color: var(--c-accent-strong);
+}
+.listrow :where(progress)::-webkit-progress-bar { background: transparent; }
+.listrow :where(progress)::-webkit-progress-value { background: currentColor; border-radius: var(--r-full); transition: width var(--motion-default) var(--ease-standard); }
+.listrow :where(progress)::-moz-progress-bar { background: currentColor; border-radius: var(--r-full); }
+/* A change taken back: struck through as an undone history entry. */
+.listrow.is-undone { opacity: var(--undone); text-decoration: line-through; }
+/* The row chosen last time: a filled band, its text kept in line with the rows around it. */
+.listrow.is-chosen { background: var(--c-surface-container-high); border-radius: var(--r-sm); box-shadow: 0 0 0 var(--sp-3) var(--c-surface-container-high); } /* the band grows outward; the row's box and text do not move */
+.listrow.is-chosen + .listrow, .listrow + .listrow.is-chosen { border-top-color: transparent; }
+/* On phones a tag and a button wrap under the text; a row with neither keeps its one line, and a quiet row trades its tag for a note. */
+@media (--narrow) {
+	.listrow { flex-wrap: wrap; }
+	.listrow-open { flex-basis: 100%; }
+	.listrow-arrow { display: none; }
+	.listrow:not(:has(.tag)), .listrow.is-quiet { flex-wrap: nowrap; }
+	.listrow:not(:has(.tag)) .listrow-open, .listrow.is-quiet .listrow-open { flex-basis: var(--size-s); }
+	.listrow.is-quiet .tag { display: none; }
+	.listrow-note { display: block; }
+	/* An information-only row keeps its tag and button beside the text; one with a below still wraps. */
+	.listrow:has(.listrow-open.is-static) { flex-wrap: nowrap; }
+	.listrow-open.is-static { flex-basis: var(--size-s); }
+	.listrow:has(.listrow-open.is-static):has(.listrow-below) { flex-wrap: wrap; }
+}
+/* Flat settings rows: stacked (caption under the name, never wrapping). No line between rows and none
+   of the open row's padding or height. */
+.listrow.is-flat { min-height: 0; padding: 0; border-top: 0; }
+.listrow.is-flat + .listrow.is-flat { border-top: 0; }
+.listrow.is-flat.is-stacked { flex-wrap: nowrap; justify-content: space-between; gap: var(--sp-2); padding: var(--sp-1) 0; }
+.listrow.is-flat.is-stacked .listrow-open { gap: 0; }
+/* Link rows: the list item has no padding or height of its own; the one link inside it has them.
+   Large is a list of best things (a line between rows, underlined on hover), compact is a short list
+   of things (the name in the page's font, cut with …; no line, no chevron). */
+.listrow.is-link { display: block; min-height: 0; padding: 0; gap: 0; border-top: 0; }
+.listrow.is-link + .listrow.is-link { border-top: 0; }
+.listrow-link { color: inherit; text-decoration: none; }
+.listrow-what { min-width: 0; }
+.listrow.is-large + .listrow.is-large { border-top: var(--line-hair) solid var(--c-outline-variant); }
+.listrow.is-large .listrow-link { display: grid; grid-template-columns: var(--size-s) minmax(0, 1fr) auto auto auto; align-items: center; gap: var(--sp-3); padding: var(--sp-3) 0; }
+.listrow.is-large .listrow-link:where(:hover, :focus-visible) .listrow-name { text-decoration: underline; text-underline-offset: var(--sp-1); }
+.listrow.is-large .listrow-link > * { grid-row: 1; }
+.listrow.is-large .listrow-lead { grid-column: 1; }
+.listrow.is-large .listrow-what { grid-column: 2; display: flex; flex-direction: column; }
+.listrow.is-large .listrow-name { font: var(--type-title-m); }
+.listrow.is-large .listrow-caption { font: var(--type-label); }
+.listrow.is-large .listrow-tag { grid-column: 3; }
+.listrow.is-large .listrow-end { display: contents; }
+.listrow.is-large .listrow-end > * { grid-row: 1; grid-column: 4; }
+.listrow.is-large .listrow-arrow { grid-column: 5; }
+@media (--narrow) {
+	.listrow.is-large .listrow-link { grid-template-columns: var(--size-s) minmax(0, 1fr) auto; }
+	.listrow.is-large .listrow-tag { grid-column: 2; grid-row: 2; justify-self: start; }
+	.listrow.is-large .listrow-arrow { display: inline-grid; grid-column: 3; }
+}
+.listrow.is-compact .listrow-link { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-2) 0; border-radius: var(--r-sm); cursor: pointer; }
+.listrow.is-compact .listrow-lead { display: inline-flex; flex: none; }
+.listrow.is-compact .listrow-what { flex: 1; display: flex; flex-direction: column; }
+.listrow.is-compact .listrow-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

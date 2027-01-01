@@ -1,0 +1,10 @@
+/* snacks: a short message at the bottom with at most one action and a close button. */
+.snack { display: flex; align-items: center; gap: var(--sp-3); box-sizing: border-box; width: min(calc(100vw - var(--sp-8)), var(--snack-w)); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-radius: var(--r-sm); background: var(--c-raised); color: var(--c-on-surface); font: var(--type-body); box-shadow: var(--raised); }
+.snack .grow { flex: 1; min-width: 0; }
+.snack .btn { height: var(--control-s); }
+/* something was deleted: the alert family. Light a pale tint; dark, which has no washes, the raised surface with the alert bar. */
+.snack.is-destructive { background: light-dark(var(--c-alert-tint), var(--c-raised)); color: var(--c-on-alert-tint); box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert-edge), inset var(--alert-bar) 0 0 light-dark(transparent, var(--c-alert)), var(--elev-2); }
+.snack.is-destructive > .icon { color: var(--c-alert); }
+.snack.is-destructive .btn:not(.btn-icon) { background-color: transparent; color: inherit; box-shadow: inset 0 0 0 var(--line-hair) var(--c-alert); }
+.snack.is-destructive .btn-icon { color: inherit; }
+.snacks { position: fixed; inset-inline: 0; margin-inline: auto; width: fit-content; bottom: calc(var(--sp-6) + var(--floor)); z-index: var(--z-overlay); display: flex; flex-direction: column; gap: var(--sp-2); }

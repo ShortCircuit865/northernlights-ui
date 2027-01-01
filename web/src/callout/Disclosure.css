@@ -1,0 +1,9 @@
+/* a Disclosure: a native <details> with one arrow at the end, and what it holds beside it */
+.disclosure > summary { display: flex; align-items: center; gap: var(--sp-2); min-height: var(--control); border-radius: var(--control-r); font: var(--type-label); cursor: pointer; list-style: none; }
+.disclosure > summary::-webkit-details-marker { display: none; }
+.disclosure > summary:focus-visible { outline: var(--line-focus) solid var(--c-accent-strong); }
+.disclosure-name { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: var(--sp-2); }
+.disclosure-says { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--type-caption); color: var(--c-on-surface-variant); }
+.disclosure[open] > summary > .disclosure-says { display: none; } /* open, the fields say it */
+.disclosure[open] > summary > .disclosure-arrow { rotate: 0.5turn; }
+@media (pointer: coarse) { .disclosure > summary { min-height: var(--touch); } }

@@ -1,0 +1,25 @@
+/* Combobox.css: Combobox, a box with a floating list of suggestions under it (and a line when there is
+   nothing to pick or the search failed). Without anchor positioning the panel is an ordinary absolute box. */
+.combobox { position: relative; display: flex; flex-direction: column; }
+.combobox .combobox-panel { gap: 0; top: 100%; left: 0; right: 0; margin: var(--sp-1) 0 0; max-height: var(--size-l); }
+.combobox .combobox-panel[hidden] { display: none; }
+.combobox-list { display: flex; flex-direction: column; gap: var(--sp-1); margin: 0; padding: 0; list-style: none; }
+.combobox-option { box-sizing: border-box; display: flex; align-items: center; gap: var(--sp-3); width: 100%; padding: var(--sp-2) var(--sp-3); border: 0; border-radius: var(--r-sm); background: transparent; color: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.combobox-option.is-highlighted { background: var(--c-secondary-container); color: var(--c-on-secondary-container); }
+.combobox-option .grow { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.combobox-panel .combobox-line:not(:empty) { padding: var(--sp-1) var(--sp-3); }
+.combobox-line { font: var(--type-caption); color: var(--c-on-surface-variant); }
+/* with anchor positioning the panel is a manual popover as wide as the box, left edges in line, flipping
+   above when there is no room and taking the side with the most room in a low window; it never takes the
+   focus or moves the form's own controls */
+@supports (position-area: block-end) {
+	.combobox { anchor-scope: --combobox-anchor; }
+	.combobox > input { anchor-name: --combobox-anchor; }
+	.combobox .combobox-panel {
+		position: fixed; inset: auto; margin: var(--sp-1) 0; min-width: 0;
+		position-anchor: --combobox-anchor; position-area: block-end span-inline-end; justify-self: start;
+		width: anchor-size(width); max-height: min(var(--size-l), calc(100% - var(--sp-2)));
+		position-try-fallbacks: flip-block; position-try-order: most-block-size;
+	}
+	.combobox .combobox-panel:not(:popover-open) { display: none; }
+}
