@@ -1,0 +1,40 @@
+# Turns on auto-merge: GitHub merges by itself once the required checks are green, and never before.
+# It does so for small dependency updates, and where the owner comments LGTM. No code of the pull request runs here.
+name: merge
+
+on:
+  pull_request:
+  issue_comment:
+    types: [created]
+
+permissions: {}
+
+jobs:
+  update:
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - id: update
+        uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
+      # An update of the actions themselves changes workflow files, which this token may not merge.
+      - if: steps.update.outputs.package-ecosystem != 'github_actions' && steps.update.outputs.update-type != 'version-update:semver-major'
+        run: gh pr merge --auto --squash "$PR"
+        env:
+          PR: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
+  lgtm:
+    if: >-
+      github.event_name == 'issue_comment' && github.event.issue.pull_request
+      && github.event.comment.author_association == 'OWNER' && github.event.comment.body == 'LGTM'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - run: gh pr merge --auto --squash "$PR"
+        env:
+          PR: ${{ github.event.issue.pull_request.html_url }}
+          GH_TOKEN: ${{ github.token }}
