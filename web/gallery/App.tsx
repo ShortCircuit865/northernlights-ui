@@ -6,11 +6,15 @@ import { accents } from 'northernlights-ui/tokens';
 import { Snacks as SnackLayer } from 'northernlights-ui/snacks';
 import { ActionRows } from './sections/Actions.tsx';
 import { Callouts } from './sections/Callouts.tsx';
+import { Cards } from './sections/Cards.tsx';
+import { ChoicesSection } from './sections/Choices.tsx';
 import { Confirms } from './sections/Confirms.tsx';
 import { Forms } from './sections/Forms.tsx';
+import { Lines } from './sections/Lines.tsx';
 import { Menus } from './sections/Menus.tsx';
 import { Reads } from './sections/Reads.tsx';
 import { Rows } from './sections/Rows.tsx';
+import { SettingsSection } from './sections/Settings.tsx';
 import { Suggestions } from './sections/Suggestions.tsx';
 import { Disclosures } from './sections/Disclosures.tsx';
 import { Copies } from './sections/Copy.tsx';
@@ -51,6 +55,10 @@ export function App() {
 			<Menus />
 			<Suggestions />
 			<Rows />
+			<Cards />
+			<ChoicesSection />
+			<SettingsSection />
+			<Lines />
 			<Reads />
 			<Sheets />
 			<Snacks />

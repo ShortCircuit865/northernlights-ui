@@ -1,0 +1,34 @@
+/* RouteLines.css: colored route lines drawn once then still; .play-lines draws, rests and leaves them over and over. */
+@import '../../theme/media.css';
+
+.route-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; }
+.route-lines path { fill: none; stroke: var(--k); stroke-width: var(--line-route); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: var(--route-o); animation: route-draw var(--route-draw) var(--ease-standard) both; animation-delay: var(--route-delay-1); }
+.route-lines path:nth-of-type(2) { animation-delay: var(--route-delay-2); }
+.route-lines path:nth-of-type(3) { animation-delay: var(--route-delay-3); }
+.route-lines.is-still path { stroke-dashoffset: 0; animation: none; }
+/* faded out where the words are: round the middle, towards the words on the left, or above on a phone */
+.route-lines.is-around { mask-image: radial-gradient(closest-side, transparent 45%, canvastext); }
+.route-lines.is-after-words { mask-image: linear-gradient(90deg, transparent, canvastext 30%); }
+@media (--compact) { .route-lines.is-after-words { mask-image: linear-gradient(180deg, transparent 20%, canvastext 60%); } }
+/* Words that stand straight on the ground over playing lines fade the lines out behind them.
+   The host of the words must isolate, else the fade drops behind the lines. */
+.on-lines { position: relative; }
+.on-lines::before { content: ''; position: absolute; inset: 0; z-index: var(--z-behind); pointer-events: none; background: var(--c-surface); box-shadow: 0 0 var(--sp-8) var(--sp-4) var(--c-surface); }
+/* a box for lines behind a panel or a page's top */
+.lines-host { position: relative; isolation: isolate; }
+.lines-host .route-lines { z-index: var(--z-behind); }
+/* Playing lines: a box slides in from the left while its svg slides the other way (same time, delay and easing),
+   so the line is uncovered in place: transform only, no repaint. */
+.play-lines { overflow: hidden; pointer-events: none; }
+.play-lines.is-bright { --route-o: var(--route-o-welcome); }
+.play-lines path { transition: opacity var(--motion-long) var(--ease-standard); }
+.play-line { position: absolute; inset: 0; overflow: hidden; }
+.play-line, .play-line .route-lines { animation: line-box var(--route-play) var(--ease-standard) infinite both; animation-delay: calc(var(--route-delay-1) + var(--n) * var(--route-play-gap)); }
+.play-line .route-lines { animation-name: line-ink; }
+/* draws, rests, leaves, then stays out of sight */
+@keyframes line-box { 0% { transform: translateX(-100%); } 25%, 50% { transform: translateX(0); } 75%, 100% { transform: translateX(100%); } }
+@keyframes line-ink { 0% { transform: translateX(100%); } 25%, 50% { transform: translateX(0); } 75%, 100% { transform: translateX(-100%); } }
+/* unseen until its turn: a round cap paints a dot at the start of a line not yet drawn */
+@keyframes route-draw { from { opacity: 0; } 1% { opacity: var(--route-o); } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .route-lines path { stroke-dashoffset: 0; animation: none; } .play-line, .play-line .route-lines { animation: none; } }
+@media (forced-colors: active) { .route-lines, .play-lines { display: none; } }

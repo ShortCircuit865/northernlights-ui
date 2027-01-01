@@ -6,6 +6,8 @@ import { Answer, ReadFailed, Stale, type Read } from 'northernlights-ui/answer';
 import { missing, useAct, useAttempt, useSubmit } from 'northernlights-ui/api';
 import { Button } from 'northernlights-ui/button';
 import { Callout, Details, LoadError, Problem } from 'northernlights-ui/callout';
+import { Card } from 'northernlights-ui/card';
+import { Choice, Choices, Filter } from 'northernlights-ui/choice';
 import { Combobox } from 'northernlights-ui/combobox';
 import { Confirm } from 'northernlights-ui/confirm';
 import { Copy, copySaid, useCopy } from 'northernlights-ui/copy';
@@ -24,9 +26,13 @@ import { Nudge } from 'northernlights-ui/nudge';
 import { Popover } from 'northernlights-ui/popover';
 import { NumberField } from 'northernlights-ui/number-field';
 import { SharedProvider, type Failure, type Say, type Words } from 'northernlights-ui/provider';
+import { PlayingLines, RouteLines, madeUpLines, MADE_UP_BOX } from 'northernlights-ui/route-lines';
+import { Segment } from 'northernlights-ui/segment';
+import { Setting } from 'northernlights-ui/setting';
 import { Sheet } from 'northernlights-ui/sheet';
 import { Snacks, snack } from 'northernlights-ui/snacks';
 import { FailurePanel, Ring, SkeletonRows, SkeletonTiles, StatePanel } from 'northernlights-ui/state-panel';
+import { Switch } from 'northernlights-ui/switch';
 import { Tag } from 'northernlights-ui/tag';
 import { deriveAccent } from 'northernlights-ui/theme/accent';
 import { layout } from 'northernlights-ui/theme/layout';
@@ -69,6 +75,9 @@ const words: Words = {
 	saved: 'Saved',
 	oneLess: 'One less',
 	oneMore: 'One more',
+	all: 'All',
+	on: 'On',
+	off: 'Off',
 };
 
 const explain = (_error: unknown, say: Say): Failure => ({ text: say.failed });
@@ -80,6 +89,8 @@ const MIN_HEART_RATE = 100;
 const MAX_HEART_RATE = 240;
 const START_HEART_RATE = 150;
 const TOWNS = [{ code: 'ALD', name: 'Alder Creek' }, { code: 'BIR', name: 'Birchwood' }];
+const ROUTE_COLORS = ['var(--hue-green)', 'var(--hue-blue)', 'var(--hue-orange)'] as const;
+const CHOICE_OPTIONS = [{ value: 'a', label: 'First' }, { value: 'b', label: 'Second' }] as const;
 const noRefetch = () => undefined;
 const readReady: Read<string> = { data: 'Springfield', error: null, fetchStatus: 'idle', refetch: noRefetch };
 const readFailed: Read<string> = { data: undefined, error: { status: 500 }, fetchStatus: 'idle', refetch: noRefetch };
@@ -158,6 +169,14 @@ function App() {
 			<Menu label="Actions" items={[{ key: 'one', icon: 'check', label: 'First', run: () => undefined }, { key: 'two', icon: 'warning', label: 'Remove', danger: true, run: () => undefined }]} />
 			<Combobox label="Town" name="town" placeholder="Name" text={town} onText={setTown} options={TOWNS} state="ready" listLabel="Suggestions" keyOf={(t) => t.code} row={(t) => <span>{t.name}</span>} onPick={(t) => setTown(t.name)} emptyText="None found" failedText="Search failed" />
 			<Tag>New</Tag><Tag tone="warning">Needs a look</Tag>
+			<Card title="Sample card" size="m" stripe tone="var(--c-primary)"><p>Body.</p></Card>
+			<Segment label="Mode" options={CHOICE_OPTIONS} value="a" onChange={() => undefined} />
+			<Choice label="Pick one" options={CHOICE_OPTIONS} value="a" onChange={() => undefined} />
+			<Filter label="Filter" options={CHOICE_OPTIONS} value={null} onChange={() => undefined} />
+			<Choices label="Pick many" options={CHOICE_OPTIONS} values={[]} onChange={() => undefined} />
+			<Setting label="Units" hint="Shown across the app."><Switch label="Metric" checked onChange={() => undefined} /></Setting>
+			<div className="lines-host"><RouteLines lines={madeUpLines(ROUTE_COLORS)} viewBox={MADE_UP_BOX} /></div>
+			<PlayingLines colors={ROUTE_COLORS} />
 			<ul className="listrows"><ListRow name="Longest hike" caption="May 1" tag="Longest hike ever" action={{ label: 'Get', run: () => undefined }} onOpen={() => undefined} /></ul>
 			<Answer q={readReady} what="Your year">{(data) => <p>{data}</p>}</Answer>
 			<ReadFailed q={readFailed} what="Your year" />

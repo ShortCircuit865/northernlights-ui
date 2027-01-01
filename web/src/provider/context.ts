@@ -48,6 +48,11 @@ export interface Words {
 	/** oneLess, oneMore: NumberField's minus and plus buttons. */
 	oneLess: string;
 	oneMore: string;
+	/** all: Filter's default chip that clears the filter. */
+	all: string;
+	/** on, off: Switch's state words. */
+	on: string;
+	off: string;
 }
 
 /** FAILED_KEY: the one word key the package itself hands explain, for a failure no screen has a sentence of its own. */

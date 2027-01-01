@@ -10,6 +10,14 @@ const DECLARED = /^\s*export\s+(?:declare\s+)?(?:async\s+|abstract\s+)*(?:functi
 const LISTED = /^\s*export\s+(type\s+)?\{([^}]*)\}\s*(?:from\s*['"]([^'"]+)['"])?/gm;
 const STAR = /^\s*export\s*\*\s*from\s*['"]([^'"]+)['"]/gm;
 const RULE_NAME = 'no-own-part';
+const RAW_CONTROL_RULE = 'no-raw-control';
+// Opt-in no-raw-control lets <textarea> (used inside Field) and <input> of type checkbox, file or hidden through, because no part exists for them.
+const ALLOWED_INPUT_TYPES = new Set(['checkbox', 'file', 'hidden']);
+const RAW_CONTROLS = {
+	button: 'Use <Button> from northernlights-ui/button (or <Switch> / <Choice> / <Menu> / <Copy> for those controls) instead of a raw <button>.',
+	input: 'Use <TextField> / <SecretField> / <NumberField> from northernlights-ui/field or northernlights-ui/number-field (or <Segment> for radios) instead of a raw <input>.',
+	select: 'Use <Combobox> from northernlights-ui/combobox (or <Segment> / <Choice> for a few choices) instead of a raw <select>.',
+};
 
 /** isPartName: a component (`Capital…`) or a hook (`use…`), not an all-caps key such as FAILED_KEY. */
 function isPartName(name) {
@@ -169,7 +177,46 @@ const rule = {
 	},
 };
 
+/** staticInputType: the literal string value of a JSX `type` attribute, if it is a plain string. */
+function staticInputType(node) {
+	const attr = node.attributes.find((a) => a.type === 'JSXAttribute' && a.name?.name === 'type');
+	if (!attr?.value) return undefined;
+	if (attr.value.type === 'Literal' && typeof attr.value.value === 'string') return attr.value.value;
+	if (attr.value.type === 'JSXExpressionContainer' && attr.value.expression.type === 'Literal' && typeof attr.value.expression.value === 'string') {
+		return attr.value.expression.value;
+	}
+	return undefined;
+}
+
+/** inPackageSource: true when the linted file lives inside northernlights-ui's own src/. */
+function inPackageSource(filename) {
+	if (!filename) return false;
+	const normalized = filename.replaceAll('\\', '/');
+	const pkgSrc = `${resolve(ROOT, 'src').replaceAll('\\', '/')}/`;
+	return normalized.startsWith(pkgSrc);
+}
+
+const rawControlRule = {
+	meta: {
+		type: 'problem',
+		docs: { description: 'Refuse raw button, select and replaceable input elements in app JSX; opt in to enable. Lets textarea and checkbox/file/hidden inputs through.' },
+		schema: [],
+	},
+	create(context) {
+		if (inPackageSource(context.filename)) return {};
+		return {
+			JSXOpeningElement(node) {
+				if (node.name?.type !== 'JSXIdentifier') return;
+				const name = node.name.name;
+				if (name === 'input' && ALLOWED_INPUT_TYPES.has(staticInputType(node))) return;
+				const message = RAW_CONTROLS[name];
+				if (message) context.report({ node, message });
+			},
+		};
+	},
+};
+
 export default {
 	meta: { name: 'northernlights-ui' },
-	rules: { [RULE_NAME]: rule },
+	rules: { [RULE_NAME]: rule, [RAW_CONTROL_RULE]: rawControlRule },
 };

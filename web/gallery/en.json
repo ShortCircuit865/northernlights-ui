@@ -17,6 +17,10 @@
 		"menus": "Menus",
 		"suggestions": "Suggestions",
 		"rows": "Rows",
+		"cards": "Cards",
+		"choices": "Choices",
+		"settings": "Settings",
+		"lines": "Route lines",
 		"reads": "Reads",
 		"sheet": "Sheet",
 		"snacks": "Snacks",
@@ -56,7 +60,10 @@
 			"hide": "Hide",
 			"saved": "Saved",
 			"oneLess": "One less",
-			"oneMore": "One more"
+			"oneMore": "One more",
+			"all": "All",
+			"on": "On",
+			"off": "Off"
 		},
 		"home": { "label": "Back to Activities", "to": "/activities" },
 		"messages": {
@@ -346,5 +353,63 @@
 		"networkError": "The server did not answer.",
 		"missingTitle": "This activity is gone",
 		"missingText": "It may have been removed from the trip."
+	},
+	"cards": {
+		"sizeL": "Large",
+		"sizeM": "Medium",
+		"sizeS": "Small",
+		"tone": "Tone and icon",
+		"media": "Media",
+		"mediaBody": "Preview area",
+		"stripe": "Stripe",
+		"float": "Floating",
+		"opens": "Opens link",
+		"opensTitle": "Spring trip",
+		"titleTarget": "Title target",
+		"titleTargetTitle": "Morning hike",
+		"action": "Edit",
+		"selectable": "Selectable",
+		"optionA": "First option",
+		"optionB": "Second option",
+		"title": "Sample card",
+		"sub": "Updated today",
+		"body": "A short line inside the card."
+	},
+	"choices": {
+		"segment": "Segment",
+		"segmentSmall": "Small unmarked",
+		"segmentIcons": "Icons",
+		"segmentDisabled": "Disabled",
+		"choice": "Choice",
+		"filter": "Filter",
+		"choices": "Choices",
+		"mi": "mi",
+		"km": "km",
+		"map": "Map",
+		"date": "Calendar",
+		"hike": "Hike",
+		"run": "Run",
+		"walk": "Walk"
+	},
+	"settings": {
+		"row": "Setting with switch",
+		"label": "Units",
+		"hint": "Applied across the app.",
+		"metric": "Metric units",
+		"metricHint": "Kilometers and meters.",
+		"off": "Off",
+		"sync": "Auto sync",
+		"bare": "Bare",
+		"bareLabel": "Show labels",
+		"disabled": "Disabled",
+		"disabledLabel": "Locked setting"
+	},
+	"lines": {
+		"once": "Drawn once",
+		"still": "Still",
+		"playing": "Playing",
+		"caption": "Behind a card",
+		"stillCaption": "After words",
+		"playingCaption": "Ambient lines"
 	}
 }

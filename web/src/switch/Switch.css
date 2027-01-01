@@ -1,0 +1,31 @@
+/* Switch.css: an on/off setting that takes effect at once. A React button with role="switch" directly in its parent's layout. */
+.sw {
+	display: flex; align-items: center; justify-content: space-between; gap: var(--switch-gap); width: 100%;
+	padding: var(--switch-pad) 0; border: 0; background: transparent; color: var(--c-on-surface);
+	font: var(--type-body); text-align: left; cursor: pointer;
+}
+.sw:disabled { opacity: 0.38; cursor: not-allowed; }
+.sw-text { display: flex; flex-direction: column; gap: var(--gap-tight); min-width: 0; }
+.sw-state { display: flex; align-items: center; gap: var(--switch-state-gap); flex: none; font: var(--type-label); color: var(--c-on-surface-variant); }
+.sw-track {
+	position: relative; width: var(--switch-track-w); height: var(--switch-track-h); border-radius: var(--r-full);
+	background: var(--c-switch-off); box-shadow: inset 0 0 0 var(--line-focus) var(--c-knob-off);
+	transition: background var(--motion-fast) var(--ease-standard);
+}
+.sw-thumb {
+	position: absolute; top: 50%; left: var(--switch-thumb-inset); width: var(--switch-thumb); height: var(--switch-thumb); border-radius: var(--r-full);
+	background: var(--c-knob-off); transform: translateY(-50%);
+	transition: transform var(--motion-fast) var(--spring-spatial), background var(--motion-fast) var(--ease-standard);
+}
+.sw[aria-checked="true"] .sw-track { background: var(--c-switch-on); box-shadow: var(--accent-edge); }
+.sw[aria-checked="true"] .sw-thumb { background: var(--c-knob-on); transform: translate(var(--switch-thumb-travel), -50%); }
+.sw:focus-visible { outline: var(--line-focus) solid var(--c-accent-strong); outline-offset: var(--switch-focus-gap); border-radius: var(--r-sm); }
+
+@media (forced-colors: active) {
+	.sw-track { border: var(--line-focus) solid currentColor; }
+	.sw-thumb { forced-color-adjust: none; background: ButtonText; }
+	.sw[aria-checked="true"] .sw-track { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+	.sw[aria-checked="true"] .sw-thumb { background: HighlightText; }
+	.sw:disabled .sw-track { border-color: GrayText; }
+	.sw:disabled .sw-thumb { background: GrayText; }
+}

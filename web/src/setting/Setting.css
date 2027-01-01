@@ -1,0 +1,2 @@
+/* Setting.css: one row in Settings: its name, the control, and a short note under it. */
+.setting { display: flex; flex-direction: column; gap: var(--sp-2); }

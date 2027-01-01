@@ -1,0 +1,80 @@
+/* Choice.css: chips for choosing among options or filtering (aria-pressed = chosen, with a check). */
+@import '../../theme/media.css';
+
+.chip:where(:hover:not(:disabled)) { background-image: var(--layer-hover); }
+.chip:active:not(:disabled) { background-image: var(--layer-press); }
+
+.chips { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.chips > .chips { display: contents; } /* a chip group inside a toolbar row flows in that row */
+.chips.is-float { background: var(--c-raised); padding: var(--sp-1); border-radius: var(--r-sm); box-shadow: var(--elev-1); } /* chips floating over a map */
+.chips.is-float .chip:not([aria-pressed="true"]) { background-color: transparent; }
+.chips.is-float .chip:not([aria-pressed="true"], :hover) { border-color: transparent; }
+@media (--compact) { .chips.is-float { flex-wrap: nowrap; flex: none; } .chips.is-float .chip { flex: none; } }
+/* floating chips that scroll: the box keeps the color and does not scroll, the .chips-row in it scrolls and has none.
+   Chrome leaves a bar of the map undrawn, mirrored top to bottom, under a sideways scroller with a background. The
+   row's padding holds the touch targets and focus rings it would cut off. */
+.chips.is-float.is-boxed { flex: 0 1 auto; min-width: 0; padding: 0; }
+.chips-row { display: flex; gap: var(--sp-2); min-width: 0; padding: var(--sp-1); overflow-x: auto; scrollbar-width: none; }
+/* a row that scrolls sideways on a phone, edge to edge, instead of wrapping; its block padding keeps the touch targets and focus rings it would cut off */
+@media (--narrow) { .chips.is-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: calc(var(--touch-reach) * -1) calc(var(--sp-4) * -1); padding: var(--touch-reach) var(--sp-4); } .chips.is-scroll > * { flex: none; } }
+.chips.is-pending { min-height: var(--control-s); } /* holds the row's height until its chips are known */
+.chips-divider { align-self: stretch; width: var(--line-hair); margin-inline: var(--sp-1); background: var(--c-outline-variant); } /* the next chips are a set of their own */
+.chip {
+	display: inline-flex; align-items: center; gap: var(--sp-1);
+	height: var(--control-s); padding: 0 var(--sp-2); border-radius: var(--control-r); white-space: nowrap; flex: none;
+	border: var(--line-hair) solid var(--c-unsel-edge); background-color: var(--c-card);
+	color: var(--c-unsel-ink); font: var(--type-label); cursor: pointer;
+	transition: transform var(--motion-fast) var(--spring-spatial);
+}
+.chip:active { transform: scale(0.96); }
+/* stacked: two lines (a weekday over its date); chosen shows by its fill alone, the check would push the text down */
+.chip.is-stacked { flex-direction: column; justify-content: center; height: auto; padding: var(--sp-2); }
+/* beside a field or a switch: as tall as what it stands next to */
+.chip.is-beside { height: auto; min-height: var(--control); align-self: stretch; }
+/* one row that scrolls sideways at every width, as tall as a box, so what it holds never moves what follows */
+.chips.is-line { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; min-height: calc(var(--field-h) + var(--touch-reach) * 2); margin-block: calc(var(--touch-reach) * -1); padding-block: var(--touch-reach); }
+.chip-name { max-width: var(--size-m); overflow: hidden; text-overflow: ellipsis; }
+.chip[aria-pressed="true"], .chip[aria-selected="true"] {
+	/* A selected chip carries an edge and a check: a pale fill alone vanishes on a white card. */
+	background-color: var(--c-action); color: var(--c-on-action); border-color: var(--c-primary-edge);
+	box-shadow: inset 0 0 0 var(--line-hair) var(--c-primary-edge);
+}
+/* the check of a chosen chip */
+.chip:not(.is-stacked, .is-unmarked)[aria-pressed="true"]::before, .chip:not(.is-stacked)[aria-selected="true"]::before {
+	content: ''; width: var(--check-w); height: var(--check-h); margin-right: var(--sp-1);
+	border: solid currentColor; border-width: 0 var(--line-focus) var(--line-focus) 0; transform: rotate(45deg) translateY(calc(-1 * var(--line-hair)));
+}
+/* a toned chip (a Type group's button) is neutral until chosen, only its icon in the tone; chosen, light fills with the
+   tone's pastel (--tone-soft) and dark with the tone. An inner one (a kind inside the group) wears the same tone one step
+   quieter, and none when it is off. :where() keeps these as light as the plain rules above, so .chip:disabled still wins. */
+.chip:where(.is-toned) > .icon { color: var(--tone); }
+.chip:where(.is-toned):hover { border-color: var(--tone); }
+.chip:where(.is-toned)[aria-pressed="true"] {
+	background-color: light-dark(var(--tone-soft), var(--tone)); color: light-dark(var(--c-on-surface), var(--c-on-tint));
+	border-color: var(--tone); box-shadow: inset 0 0 0 var(--line-hair) var(--tone);
+}
+.chip:where(.is-toned)[aria-pressed="true"] > .icon { color: light-dark(var(--tone), var(--c-on-tint)); }
+.chip:where(.is-inner)[aria-pressed="false"], .chip:where(.is-inner)[aria-pressed="false"] > .icon { color: var(--c-on-surface-variant); }
+.chip:where(.is-inner)[aria-pressed="true"] { background-color: var(--tone-soft); color: var(--c-on-surface); box-shadow: inset 0 0 0 var(--line-hair) light-dark(transparent, var(--tone)); }
+.chip:where(.is-inner)[aria-pressed="true"]::before { border-color: var(--tone); }
+.chip:where(.is-inner)[aria-pressed="true"] > .icon { color: var(--tone); }
+/* a disabled chip looks off */
+.chip:disabled {
+	cursor: not-allowed; background: transparent; box-shadow: none;
+	color: color-mix(in srgb, var(--c-on-surface) var(--state-disabled), transparent);
+	border-color: color-mix(in srgb, var(--c-on-surface) var(--disabled-edge), transparent);
+}
+.chip:disabled::before { border-color: currentColor; }
+.chip:disabled > .icon { color: inherit; }
+.chip .count { opacity: 0.8; }
+.chip[aria-pressed="true"] .t-caption, .chip[aria-selected="true"] .t-caption { color: inherit; }
+
+@media (pointer: coarse) {
+	:where(.chip) { position: relative; }
+	.chip::after { content: ''; position: absolute; inset: calc((var(--touch) - 100%) / -2); }
+	.chips { row-gap: var(--touch-gap); }
+}
+
+@media (forced-colors: active) {
+	.chip[aria-pressed="true"], .chip[aria-selected="true"] { border: var(--line-focus) solid currentColor; }
+}

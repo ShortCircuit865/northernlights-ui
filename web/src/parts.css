@@ -5,6 +5,9 @@
 	--control: var(--box-s);
 	--control-s: var(--box-xs);
 	--control-r: var(--r-xs);
+	--control-r-in: calc(var(--r-xs) - var(--sp-1)); /* a part drawn --sp-1 inside a control (a segment's tile) */
+	--check-w: var(--sp-1); /* the check drawn in a chosen chip or segment */
+	--check-h: var(--sp-2);
 	--state-hover: 8%; /* tint of the label colour over a control under the pointer */
 	--state-press: 12%;
 	--layer-hover: linear-gradient(color-mix(in srgb, currentColor var(--state-hover), transparent), color-mix(in srgb, currentColor var(--state-hover), transparent));
@@ -13,6 +16,27 @@
 	--disabled-edge: 14%; /* ... and of its edge, in the same ink; it has no fill */
 	--undone: 0.55; /* an undone change: how much of the struck-through row's ink shows */
 	--touch: var(--sp-12); /* least target on a coarse pointer */
+	--touch-reach: calc((var(--touch) - var(--control)) / 2); /* how far a touch target reaches past a control */
+	/* switch */
+	--switch-gap: var(--sp-4);
+	--switch-pad: var(--sp-2);
+	--switch-state-gap: var(--sp-3);
+	--switch-track-w: var(--sp-12);
+	--switch-track-h: var(--sp-6);
+	--switch-thumb: var(--sp-4);
+	--switch-thumb-inset: var(--sp-1);
+	--switch-thumb-travel: var(--sp-6);
+	--switch-focus-gap: var(--sp-1);
+	/* cards */
+	--card-pad-s: var(--sp-3) var(--sp-4);
+	--card-gap-s: var(--sp-3);
+	--card-pad-m: var(--sp-4);
+	--card-gap-m: var(--sp-2);
+	--card-pad-l: var(--sp-6);
+	--card-gap-l: var(--sp-4);
+	--card-pad-narrow: var(--sp-4);
+	--card-mark: var(--sp-4); /* the circle of a card in a selectable set */
+	--card-stripe: var(--line-heavy); /* a card's top stripe or side edge */
 	/* floating surfaces and messages */
 	--raised: inset 0 0 0 var(--line-hair) var(--c-raised-edge), var(--elev-2); /* an edge and a shadow over the page */
 	--alert-bar: var(--line-heavy); /* the bar down an alert's side in dark */
